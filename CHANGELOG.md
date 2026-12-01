@@ -2,6 +2,29 @@
 
 All notable changes to Budget Buddy, newest first. Dates are deployment dates.
 
+## 2026-12-01 — Planner reliability + navigation order
+
+- **Budget Planner could not save** ("Failed to fetch" / silent no-ops). Root causes
+  addressed:
+  - `getSupabase()` now returns a **module-level singleton**. It used to call
+    `createBrowserClient` on every invocation, spinning up a new auth listener and
+    token-refresh loop per call.
+  - `fetchBudgetPlan` reads the row deterministically
+    (`.order('created_at').limit(1).maybeSingle()`), so legacy duplicate plan rows can
+    no longer make the query throw; `fetchOrCreateBudgetPlan` recovers from a
+    23505 race by re-reading the row.
+  - Every planner write goes through `savePlan`, which refuses to fire when the plan
+    row is missing and only shows its success toast **after** the update resolves.
+  - The page now has an error state with the real message and a **Retry** button
+    instead of rendering empty forms that throw on click.
+- **Logged-in users skip the welcome page** — `/` checks the session and
+  `router.replace('/home')`; the marketing page only renders for visitors without a
+  session (splash spinner while resolving). Login, register and reset-password already
+  landed on `/home`.
+- **Page order** in the sidebar: **Budget Tracker (`/home`) → Budget Planner
+  (`/budget-planning`) → Notes (`/notes`) → Guide (`/guide`)**. The tracker's H1 was
+  renamed from "Home" to "Budget Tracker", and the welcome CTAs follow the same order.
+
 ## 2026-11-12 — Deploy day + mobile polish
 
 Deployed the completed rebuild to production and shipped a round of mobile

@@ -17,10 +17,10 @@ operations from natural language.
 
 | Route | What it does |
 | --- | --- |
-| `/` | Public landing page (Welcome) with a navigate-only Guide bot |
-| `/home` | Balance tracker: add / subtract / transfer funds, quick actions, exports, recent actions with undo — Buddy bot |
-| `/budget-planning` | Set totals per wallet, allocate across categories, progress bar, exports — Planner bot |
-| `/notes` | Quick notes with pinning, inline editing, delete — Scribble bot |
+| `/` | Public landing page (Welcome) with a navigate-only Guide bot — signed-in visitors are redirected to `/home` |
+| `/home` | **Budget Tracker**: add / subtract / transfer funds, quick actions, exports, recent actions with undo — Buddy bot |
+| `/budget-planning` | **Budget Planner**: set totals per wallet, allocate across categories, progress bar, exports — Planner bot |
+| `/notes` | **Notes**: quick notes with pinning, inline editing, delete — Scribble bot |
 | `/guide` | In-app documentation — Guide bot |
 | `/login`, `/register`, `/forgot-password`, `/reset-password` | Supabase email auth |
 | `/api/chat` | Server-only Gemini call for every chatbot (key never reaches the browser) |
