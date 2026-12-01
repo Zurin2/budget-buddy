@@ -32,7 +32,15 @@ export async function fetchLogs(limit = 10) {
 }
 
 export async function fetchBudgetPlan() {
-  const { data, error } = await getSupabase().from('budget_plans').select('*').maybeSingle();
+  // One plan per user (unique index on user_id). Order + limit keeps this
+  // deterministic and lets the query survive legacy duplicate rows; maybeSingle
+  // alone errors when more than one row comes back.
+  const { data, error } = await getSupabase()
+    .from('budget_plans')
+    .select('*')
+    .order('created_at', { ascending: true })
+    .limit(1)
+    .maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) return null;
   return {
@@ -48,7 +56,14 @@ export async function fetchOrCreateBudgetPlan() {
   const existing = await fetchBudgetPlan();
   if (existing) return existing;
   const { data, error } = await getSupabase().from('budget_plans').insert({}).select().single();
-  if (error) throw new Error(error.message);
+  if (error) {
+    // Another tab/request created the row first — just use it.
+    if (error.code === '23505') {
+      const raced = await fetchBudgetPlan();
+      if (raced) return raced;
+    }
+    throw new Error(error.message);
+  }
   return { ...data, total_gcash_budget: 0, total_cash_budget: 0, allocations: {} };
 }
 

@@ -523,7 +523,7 @@ function HomeContent() {
     <AppLayout user={user} onLogout={logout}>
       <div className="max-w-7xl mx-auto px-4 py-10 space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Home</h1>
+          <h1 className="text-3xl font-bold text-slate-900">Budget Tracker</h1>
           <p className="mt-1 text-slate-600">Track every peso across categories and both wallets.</p>
         </div>
 

@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, StickyNote, Target, BookOpen, LogOut, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import { Wallet, StickyNote, Target, BookOpen, LogOut, ChevronsLeft, ChevronsRight } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { label: 'Home', path: '/home', icon: LayoutDashboard },
+  { label: 'Budget Tracker', path: '/home', icon: Wallet },
+  { label: 'Budget Planner', path: '/budget-planning', icon: Target },
   { label: 'Notes', path: '/notes', icon: StickyNote },
-  { label: 'Budget Planning', path: '/budget-planning', icon: Target },
   { label: 'Guide', path: '/guide', icon: BookOpen },
 ];
 

@@ -1,13 +1,16 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Wallet, Target, CreditCard, Home } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui';
 import ChatBot from '@/components/chat/ChatBot';
 import { GUIDE_BOT } from '@/components/chat/botConfigs';
+import { getSupabase } from '@/utils/supabase/client';
 
 // Public landing page — marketing + navigation, no auth, no data.
+// Signed-in visitors skip it entirely: they belong on the Budget Tracker.
 
 const FEATURES = [
   {
@@ -33,14 +36,34 @@ const FEATURES = [
 ];
 
 const CTA_LINKS = [
-  { href: '/guide', label: 'View Guide', cls: 'bg-white text-blue-700 hover:bg-blue-50' },
-  { href: '/home', label: 'Go to Home', cls: 'bg-blue-500 text-white hover:bg-blue-400' },
+  { href: '/home', label: 'Budget Tracker', cls: 'bg-blue-500 text-white hover:bg-blue-400' },
+  { href: '/budget-planning', label: 'Budget Planner', cls: 'bg-blue-500 text-white hover:bg-blue-400' },
   { href: '/notes', label: 'Notes', cls: 'bg-blue-500 text-white hover:bg-blue-400' },
-  { href: '/budget-planning', label: 'Budget Planning', cls: 'bg-blue-500 text-white hover:bg-blue-400' },
+  { href: '/guide', label: 'View Guide', cls: 'bg-white text-blue-700 hover:bg-blue-50' },
 ];
 
 export default function Welcome() {
   const router = useRouter();
+  const [checkingSession, setCheckingSession] = useState(true);
+
+  // Logged-in users go straight to the tracker; the welcome page is for
+  // visitors without a session (new users, or signed-out visitors).
+  useEffect(() => {
+    let alive = true;
+    getSupabase()
+      .auth.getSession()
+      .then(({ data }) => {
+        if (!alive) return;
+        if (data?.session?.user) router.replace('/home');
+        else setCheckingSession(false);
+      })
+      .catch(() => {
+        if (alive) setCheckingSession(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [router]);
 
   // Guide bot on the landing page: answers questions and navigates only.
   const onAction = async (action) => {
@@ -58,6 +81,15 @@ export default function Welcome() {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {checkingSession ? (
+        <div className="min-h-screen grid place-items-center">
+          <div
+            className="w-8 h-8 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin"
+            role="status"
+            aria-label="Loading"
+          />
+        </div>
+      ) : (
       <div className="max-w-5xl mx-auto px-4 py-16 space-y-12">
         {/* Hero */}
         <div className="text-center space-y-4">
@@ -111,9 +143,10 @@ export default function Welcome() {
         </div>
 
         <p className="text-center text-sm text-slate-500">
-          💡 Tip: start with the Guide, then set a budget on the Budget Planning page.
+          💡 Tip: set a budget in the Budget Planner, then log money in the Budget Tracker.
         </p>
       </div>
+      )}
 
       <ChatBot
         {...GUIDE_BOT}

@@ -32,6 +32,7 @@ function BudgetPlanningContent() {
     queryKey: ['budgetPlan', user?.id],
     queryFn: fetchOrCreateBudgetPlan,
     enabled: !!user,
+    retry: 1,
   });
   const plan = planQuery.data;
 
@@ -61,13 +62,29 @@ function BudgetPlanningContent() {
   const onError = (error, fallback) => show('error', error?.message ? `Error: ${error.message}` : fallback);
 
   const setPlan = useMutation({
-    mutationFn: async (patch) => {
-      const { error } = await getSupabase().from('budget_plans').update(patch).eq('id', plan.id);
+    mutationFn: async ({ id, patch }) => {
+      const { error } = await getSupabase().from('budget_plans').update(patch).eq('id', id);
       if (error) throw new Error(error.message);
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['budgetPlan'] }),
-    onError,
+    onError: (error) => onError(error, 'Could not save the budget plan.'),
   });
+
+  // Every write goes through here so a missing plan row can never reach
+  // `.eq('id', plan.id)` (the old path threw "Cannot read properties of
+  // undefined" and showed nothing useful).
+  const savePlan = (patch, successMessage, onSaved) => {
+    if (!plan?.id) {
+      show('error', 'The budget plan has not loaded yet — tap Retry, then try again.');
+      return;
+    }
+    setPlan.mutate({ id: plan.id, patch }, {
+      onSuccess: () => {
+        show('success', successMessage(patch));
+        onSaved?.();
+      },
+    });
+  };
 
   // ── Set Total Budget (replaces the previous total) ─────────────────────
   const setTotalBudget = () => {
@@ -76,13 +93,13 @@ function BudgetPlanningContent() {
       show('warning', 'Please enter a valid amount.');
       return;
     }
-    setPlan.mutate(
+    savePlan(
       budgetForm.cashType === 'cash'
         ? { total_cash_budget: amount }
-        : { total_gcash_budget: amount }
+        : { total_gcash_budget: amount },
+      () => `Total ${budgetForm.cashType === 'cash' ? 'Cash' : 'GCash'} budget set to ${peso(amount)}.`,
+      () => setBudgetForm((f) => ({ ...f, amount: '' }))
     );
-    show('success', `Total ${budgetForm.cashType === 'cash' ? 'Cash' : 'GCash'} budget set to ${peso(amount)}.`);
-    setBudgetForm((f) => ({ ...f, amount: '' }));
   };
 
   // ── Allocate Budget ────────────────────────────────────────────────────
@@ -114,29 +131,31 @@ function BudgetPlanningContent() {
       ...allocations,
       [name]: { gcash: Number(existing.gcash) || 0, cash: Number(existing.cash) || 0, [cashType]: currentForType + amount },
     };
-    setPlan.mutate({ allocations: nextAllocations });
-    show('success', `Allocated ${peso(amount)} to ${name} (${cashType === 'cash' ? 'Cash' : 'GCash'}).`);
-    setAllocateForm((f) => ({ ...f, category: '', amount: '' }));
+    savePlan(
+      { allocations: nextAllocations },
+      () => `Allocated ${peso(amount)} to ${name} (${cashType === 'cash' ? 'Cash' : 'GCash'}).`,
+      () => setAllocateForm((f) => ({ ...f, category: '', amount: '' }))
+    );
   };
 
   const removeAllocation = (name) => {
     if (!window.confirm(`Remove the allocation for ${name}?`)) return;
     const next = { ...allocations };
     delete next[name];
-    setPlan.mutate({ allocations: next });
-    show('success', `Removed the ${name} allocation.`);
+    savePlan({ allocations: next }, () => `Removed the ${name} allocation.`);
   };
 
   const clearAllAllocations = () => {
     if (!window.confirm('Clear all allocations? (Totals are kept.)')) return;
-    setPlan.mutate({ allocations: {} });
-    show('success', 'Cleared all allocations.');
+    savePlan({ allocations: {} }, () => 'Cleared all allocations.');
   };
 
   const resetPlan = () => {
     if (!window.confirm('Reset the budget plan? Totals go to ₱0.00 and allocations are cleared.')) return;
-    setPlan.mutate({ total_gcash_budget: 0, total_cash_budget: 0, allocations: {} });
-    show('success', 'Budget plan reset.');
+    savePlan(
+      { total_gcash_budget: 0, total_cash_budget: 0, allocations: {} },
+      () => 'Budget plan reset.'
+    );
   };
 
   // ── Exports ────────────────────────────────────────────────────────────
@@ -233,6 +252,16 @@ function BudgetPlanningContent() {
         {planQuery.isLoading ? (
           <div className="grid place-items-center py-20">
             <div className="w-8 h-8 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" role="status" />
+          </div>
+        ) : planQuery.isError ? (
+          <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center space-y-3">
+            <p className="font-semibold text-red-800">Could not load your budget plan.</p>
+            <p className="text-sm text-red-700 break-words">
+              {planQuery.error?.message || 'The connection to Supabase failed.'}
+            </p>
+            <Button variant="secondary" onClick={() => planQuery.refetch()}>
+              Retry
+            </Button>
           </div>
         ) : (
           <>
