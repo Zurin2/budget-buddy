@@ -159,8 +159,8 @@ function NotesContent() {
     <AppLayout user={user} onLogout={logout}>
       <div className="max-w-4xl mx-auto px-4 py-10 space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Notes</h1>
-          <p className="mt-1 text-slate-600">Quick thoughts and reminders, pinned ones on top.</p>
+          <h1 className="text-[34px] sm:text-[40px] leading-[1.08] font-semibold tracking-[-0.02em] text-slate-900">Notes</h1>
+          <p className="mt-2 text-[17px] text-slate-500">Quick thoughts and reminders, pinned ones on top.</p>
         </div>
 
         {/* Add note */}

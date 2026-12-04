@@ -511,9 +511,9 @@ function HomeContent() {
   const quickActions = [
     { key: 'auto-add', icon: ArrowDownToLine, label: 'Auto-Add from Budget Plan', cls: 'bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-200', onClick: autoAdd },
     { key: 'auto-sub', icon: ArrowUpFromLine, label: 'Auto-Subtract from Budget Plan', cls: 'bg-amber-50 text-amber-700 hover:bg-amber-100 border-amber-200', onClick: autoSubtract },
-    { key: 'convert-gcash', icon: Zap, label: 'Convert All → GCash', cls: 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border-indigo-200', onClick: () => convertAll('gcash') },
+    { key: 'convert-gcash', icon: Zap, label: 'Convert All → GCash', cls: 'bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-200', onClick: () => convertAll('gcash') },
     { key: 'convert-cash', icon: Zap, label: 'Convert All → Cash', cls: 'bg-green-50 text-green-700 hover:bg-green-100 border-green-200', onClick: () => convertAll('cash') },
-    { key: 'rm-zero', icon: Trash2, label: 'Remove Zero Balances', cls: 'bg-orange-50 text-orange-700 hover:bg-orange-100 border-orange-200', onClick: removeZeroBalances },
+    { key: 'rm-zero', icon: Trash2, label: 'Remove Zero Balances', cls: 'bg-amber-50 text-amber-700 hover:bg-amber-100 border-amber-200', onClick: removeZeroBalances },
     { key: 'clear', icon: Eraser, label: 'Clear All Balances', cls: 'bg-red-50 text-red-700 hover:bg-red-100 border-red-200', onClick: clearAllBalances },
     { key: 'pdf', icon: FileDown, label: busy === 'pdf' ? 'Exporting...' : 'Export to PDF', cls: 'bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200', onClick: exportPDF },
     { key: 'png', icon: ImageDown, label: busy === 'png' ? 'Exporting...' : 'Export to PNG', cls: 'bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200', onClick: exportPNG },
@@ -523,8 +523,8 @@ function HomeContent() {
     <AppLayout user={user} onLogout={logout}>
       <div className="max-w-7xl mx-auto px-4 py-10 space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Budget Tracker</h1>
-          <p className="mt-1 text-slate-600">Track every peso across categories and both wallets.</p>
+          <h1 className="text-[34px] sm:text-[40px] leading-[1.08] font-semibold tracking-[-0.02em] text-slate-900">Budget Tracker</h1>
+          <p className="mt-2 text-[17px] text-slate-500">Track every peso across categories and both wallets.</p>
         </div>
 
         {categoriesQuery.isLoading ? (

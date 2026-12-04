@@ -1,11 +1,87 @@
 @import "tailwindcss";
 
+/* ── Design tokens ─────────────────────────────────────────────────────────
+   Apple system (see DESIGN.md). Pages use literal Tailwind utilities
+   (bg-slate-50, bg-blue-600, rounded-xl ...), so the stock palette is remapped
+   here instead of rewriting every class: parchment canvas, ink text, hairline
+   borders, a single Action Blue, hairline-only elevation. */
+@theme {
+  --font-sans: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --color-slate-50: #f5f5f7;
+  --color-slate-100: #ededf0;
+  --color-slate-200: #e0e0e0;
+  --color-slate-300: #d2d2d7;
+  --color-slate-400: #a1a1a6;
+  --color-slate-500: #6e6e73;
+  --color-slate-600: #515154;
+  --color-slate-700: #3a3a3c;
+  --color-slate-800: #2c2c2e;
+  --color-slate-900: #1d1d1f;
+
+  --color-blue-50: #eef5ff;
+  --color-blue-100: #dbeaff;
+  --color-blue-200: #b9d6ff;
+  --color-blue-300: #8cbcff;
+  --color-blue-400: #3d8be0;
+  --color-blue-500: #0071e3;
+  --color-blue-600: #0066cc;
+  --color-blue-700: #0058b0;
+  --color-blue-800: #004a95;
+  --color-blue-900: #003d7a;
+
+  --color-green-500: #34a853;
+  --color-green-600: #248a3d;
+  --color-green-700: #1b6e30;
+
+  --color-red-50: #fff2f2;
+  --color-red-100: #ffe0e0;
+  --color-red-600: #d70015;
+  --color-red-700: #b30012;
+  --color-red-800: #8f000f;
+
+  --color-amber-50: #fff8eb;
+  --color-amber-600: #b25000;
+  --color-amber-700: #8f4000;
+
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+
+  --shadow-sm: 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.18);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 17px reading pace; rem stays at 16px so utilities are unaffected. */
+body {
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  background-color: #f5f5f7;
+  color: #1d1d1f;
+}
+
 /* Page-level guard: nothing may force horizontal panning on phones.
    `clip` (not `hidden`) keeps position: sticky working. */
 html,
 body {
   max-width: 100%;
   overflow-x: clip;
+}
+
+/* Apple focus grammar: 2px focus-blue ring, never a browser outline. */
+:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
 }
 
 /* Mobile burger-drawer animations */
@@ -20,6 +96,7 @@ body {
 .animate-drawer-in { animation: drawer-in 0.2s ease-out; }
 .animate-fade-in { animation: fade-in 0.15s ease-out; }
 
-/* Budget Buddy styles everything with literal Tailwind utility classes
-   (bg-slate-50, text-slate-900, bg-blue-600, ...) so no design tokens are
-   needed beyond the stock Tailwind v4 set. */
+/* Headline tracking utility for page titles. */
+.tracking-display {
+  letter-spacing: -0.02em;
+}

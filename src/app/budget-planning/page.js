@@ -245,8 +245,8 @@ function BudgetPlanningContent() {
     <AppLayout user={user} onLogout={logout}>
       <div className="max-w-7xl mx-auto px-4 py-10 space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">Budget Planning</h1>
-          <p className="mt-1 text-slate-600">Set a total per wallet, then allocate it across categories.</p>
+          <h1 className="text-[34px] sm:text-[40px] leading-[1.08] font-semibold tracking-[-0.02em] text-slate-900">Budget Planner</h1>
+          <p className="mt-2 text-[17px] text-slate-500">Set a total per wallet, then allocate it across categories.</p>
         </div>
 
         {planQuery.isLoading ? (

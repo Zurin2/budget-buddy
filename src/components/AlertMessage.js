@@ -4,10 +4,10 @@ import { useEffect } from 'react';
 import { CheckCircle2, XCircle, AlertTriangle, Info } from 'lucide-react';
 
 const TONES = {
-  success: { cls: 'bg-green-50 border-green-300 text-green-800', Icon: CheckCircle2 },
-  error: { cls: 'bg-red-50 border-red-300 text-red-800', Icon: XCircle },
-  warning: { cls: 'bg-amber-50 border-amber-300 text-amber-800', Icon: AlertTriangle },
-  info: { cls: 'bg-blue-50 border-blue-300 text-blue-800', Icon: Info },
+  success: { cls: 'bg-white border-green-600/30 text-green-700', Icon: CheckCircle2 },
+  error: { cls: 'bg-white border-red-600/30 text-red-600', Icon: XCircle },
+  warning: { cls: 'bg-white border-amber-600/30 text-amber-700', Icon: AlertTriangle },
+  info: { cls: 'bg-white border-blue-600/30 text-blue-600', Icon: Info },
 };
 
 // Auto-dismissing toast. Render fixed top-right; the parent clears `message`
@@ -26,7 +26,7 @@ export default function AlertMessage({ type = 'info', message, onClose }) {
     <div className="fixed top-4 right-4 z-50" role="status">
       <button
         onClick={onClose}
-        className={`flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium shadow-sm text-left ${cls}`}
+        className={`flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] text-left backdrop-blur-xl ${cls}`}
       >
         <Icon size={16} className="shrink-0" />
         <span>{message}</span>

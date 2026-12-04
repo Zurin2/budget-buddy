@@ -148,24 +148,24 @@ export default function ChatBot({
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? `Close ${name}` : `Open ${name}`}
-        className="fixed bottom-6 right-6 z-40 h-14 w-14 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-lg grid place-items-center hover:scale-105 active:scale-95 transition-transform"
+        className="fixed bottom-6 right-6 z-40 h-14 w-14 rounded-full bg-blue-600 text-white grid place-items-center hover:bg-blue-700 active:scale-[0.95] transition-colors"
       >
         {open ? <X size={24} /> : <Bot size={26} />}
       </button>
 
       {/* Panel */}
       {open && (
-        <div className="fixed bottom-20 right-4 sm:right-6 z-40 w-[calc(100vw-2rem)] max-w-sm h-[68vh] rounded-2xl bg-white border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+        <div className="fixed bottom-20 right-4 sm:right-6 z-40 w-[calc(100vw-2rem)] max-w-sm h-[68vh] rounded-[18px] bg-white border border-slate-200 shadow-md flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-4 py-3 flex items-center gap-3 shrink-0">
-            <span className="w-9 h-9 rounded-full bg-white/20 grid place-items-center shrink-0">
+          <div className="border-b border-slate-200 px-4 py-3 flex items-center gap-3 shrink-0">
+            <span className="w-9 h-9 rounded-full bg-blue-50 text-blue-600 grid place-items-center shrink-0">
               <Bot size={18} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold">{name}</p>
-              <p className="text-xs text-blue-100 truncate">{tagline}</p>
+              <p className="text-[15px] font-semibold">{name}</p>
+              <p className="text-[13px] text-slate-500 truncate">{tagline}</p>
             </div>
-            <button onClick={() => setOpen(false)} aria-label="Close" className="p-1.5 rounded-md hover:bg-white/15">
+            <button onClick={() => setOpen(false)} aria-label="Close" className="p-2 rounded-full text-slate-500 hover:bg-black/[0.04] transition-colors">
               <X size={16} />
             </button>
           </div>
@@ -182,7 +182,7 @@ export default function ChatBot({
                     <button
                       key={s}
                       onClick={() => send(s)}
-                      className="text-xs rounded-full border border-blue-200 bg-white text-blue-700 px-3 py-1.5 hover:bg-blue-50 transition-colors"
+                      className="text-[13px] rounded-full border border-slate-200 bg-white text-slate-700 px-3 py-1.5 hover:border-blue-600 hover:text-blue-600 transition-colors"
                     >
                       {s}
                     </button>
@@ -202,13 +202,13 @@ export default function ChatBot({
                     <div className="flex gap-2">
                       <button
                         onClick={() => resolveConfirmation(i, true)}
-                        className="rounded-lg bg-amber-600 text-white text-xs font-medium px-3 py-1.5 hover:bg-amber-700"
+                        className="rounded-full bg-amber-600 text-white text-[13px] px-3.5 py-1.5 hover:bg-amber-700 transition-colors"
                       >
                         Confirm
                       </button>
                       <button
                         onClick={() => resolveConfirmation(i, false)}
-                        className="rounded-lg bg-white border border-amber-300 text-amber-800 text-xs font-medium px-3 py-1.5 hover:bg-amber-100"
+                        className="rounded-full bg-white border border-amber-600/40 text-amber-700 text-[13px] px-3.5 py-1.5 hover:bg-amber-50 transition-colors"
                       >
                         Cancel
                       </button>
@@ -253,13 +253,13 @@ export default function ChatBot({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask me to do something..."
-              className="flex-1 h-10 rounded-lg bg-white border border-slate-300 px-3 text-sm focus:outline-none focus:border-blue-500"
+              className="flex-1 h-10 rounded-full bg-white border border-slate-300 px-3.5 text-[15px] focus:outline-none focus:border-blue-600"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send"
-              className="h-10 w-10 rounded-lg bg-blue-600 text-white grid place-items-center hover:bg-blue-700 disabled:opacity-40"
+              className="h-10 w-10 rounded-full bg-blue-600 text-white grid place-items-center hover:bg-blue-700 active:scale-[0.95] transition-colors disabled:opacity-40"
             >
               <Send size={16} />
             </button>
