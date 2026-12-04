@@ -2,6 +2,24 @@
 
 All notable changes to Budget Buddy, newest first. Dates are deployment dates.
 
+## 2026-12-04 — Apple design pass (local review)
+
+- Added `DESIGN.md` (Apple system: parchment `#f5f5f7` canvas, ink `#1d1d1f`,
+  1px hairline `#e0e0e0`, single Action Blue `#0066cc`, no gradients, no chrome
+  shadows, `active:scale-[0.95]` press).
+- Tokens remapped in `globals.css` `@theme` so existing utility classes inherit the
+  palette; body set to 17px / 1.47 with tabular numerals and a `#0071e3` focus ring.
+- Rewritten: `ui.jsx` (pill buttons, hairline cards, 44px fields, pill wallet radio),
+  `Sidebar.js` (parchment rail, Action Blue active item), `AppLayout.js` (frosted
+  mobile bar + drawer), `SummaryCards.js`, `CategoryCard.js`, `AuthCard.js`,
+  `AlertMessage.js` (quiet pills), `ChatBot.js` (no gradient header or bubble).
+- New tile-based welcome page: black 44px global nav, white hero with 56px display
+  headline, near-black product band, parchment utility grid, footer.
+- Page H1s standardised at 34→40px semibold with `-0.02em` tracking; `/budget-planning`
+  H1 renamed "Budget Planning" → "Budget Planner" to match the nav.
+- Baseline preserved: tag `v1.0.0` + branch `backup/pre-apple-design`.
+- Verify: `npm run lint` ✅ · `npx next build` ✅ · `npm run dev` → `/` HTTP 200.
+
 ## 2026-12-01 — Planner reliability + navigation order
 
 - **Budget Planner could not save** ("Failed to fetch" / silent no-ops). Root causes

@@ -55,6 +55,16 @@ collapsible rail. The page never scrolls horizontally: layout columns carry
 `min-w-0`, and `globals.css` enforces `overflow-x: clip` on `html, body`.
 Category names always render in full (`break-words`, no truncation).
 
+## Design
+
+Apple design system, documented in `DESIGN.md`. One accent (Action Blue
+`#0066cc`), parchment canvas `#f5f5f7`, ink `#1d1d1f`, 1px hairlines instead of
+chrome shadows, pill actions with `scale(0.95)` press feedback, and no gradients
+anywhere. Tokens live in `src/app/globals.css` under `@theme`, so page-level
+Tailwind utilities inherit the palette. The welcome page uses edge-to-edge
+light/dark/parchment tiles; the dashboard stays a flat ledger with tabular
+numerals.
+
 ## Verify locally
 
 ```bash
